@@ -61,5 +61,4 @@ De site gebruikt gewone HTML, CSS en JavaScript zonder externe libraries. Er is 
 
 Seth Laurman
 Cas Hakkert
-Ismar Djulbic
-Wietse Dudink (heeft niks gedaan
+Wietse Dudink 
