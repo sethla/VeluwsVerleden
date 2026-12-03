@@ -56,3 +56,9 @@ VeluwsVerleden/
 ## Techniek en testen
 
 De site gebruikt gewone HTML, CSS en JavaScript zonder externe libraries. Er is momenteel geen geautomatiseerde test- of buildconfiguratie; controleer wijzigingen daarom door de pagina’s lokaal te openen en de startnavigatie, het platenoverzicht en de interacties op `plaat3.html` te testen. Test ook op een smal scherm.
+
+## Leden van de project groep
+
+Seth Laurman
+Cas Hakkert
+Wietse Dudink
