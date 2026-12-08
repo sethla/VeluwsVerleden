@@ -3,8 +3,10 @@
 // extras: welke invullingen er per verhaallijn al beschikbaar zijn ("verhaal", later ook "spel"/"film"/"quiz").
 // spel: id van een spel in js/spellen (molenspel, kleed, legerkamp, vondsten, zoekplaat)
 // quiz: vragen; het EERSTE antwoord in "opties" is het goede (volgorde wordt gehusseld)
-// film: pad naar een video (bijv. "assets/video/x.mp4"); null = geen filmpje
-// audio: pad naar een voorleesbestand (optioneel); laat leeg/weg als die er nog niet is.
+// film: pad naar een eigen video (bijv. "assets/video/x.mp4") of een embed-link van Schooltv
+//       (https://player.ntr.nl/index.php?id=<poms_mid>, via de knop "Embed" op schooltv.nl); null = geen filmpje
+// filmTitel: titel van het filmpje; filmBron: link naar de pagina op Schooltv
+// audio: pad naar een geluidsfragment (optioneel); null = geen geluid. Nu nog een test-pling.
 // Pas titel/tekst/positie/extras hier aan; de rest van de pagina volgt automatisch.
 
 const SCHOOLPLAAT_POIS = [
@@ -14,13 +16,15 @@ const SCHOOLPLAAT_POIS = [
     x: 44,
     y: 40,
     tekst: "Op verschillende plekken langs de Veluwe sloegen Romeinse soldaten tijdelijke marskampen op. Vanaf zo'n kamp hielden ze de omgeving in de gaten en onderhielden ze contact met de lokale bevolking. Archeologen vinden nog altijd sporen van deze kampen terug in de bodem.",
-    extras: ["verhaal", "quiz"],
-    audio: null,
+    extras: ["verhaal", "film", "quiz"],
+    audio: "assets/audio/pling.wav",
     quiz: [
       { vraag: "Waarvoor gebruikten Romeinse soldaten een marskamp?", opties: ["Om tijdelijk veilig te overnachten tijdens een tocht", "Als blijvende stad voor hun families", "Als markt voor boeren"] },
       { vraag: "Hoe vinden archeologen sporen van zo'n kamp terug?", opties: ["Als verkleuringen en gaten in de bodem", "Doordat de gebouwen nog overeind staan", "Op oude Romeinse kaarten die in het zand liggen"] },
     ],
-    film: null,
+    film: "https://player.ntr.nl/index.php?id=WO_NTR_429239",
+    filmTitel: "Het Romeinse Rijk: groot, machtig en rijk (2:30)",
+    filmBron: "https://schooltv.nl/video-item/het-romeinse-rijk-groot-machtig-en-rijk",
   },
   {
     nr: 2,
@@ -28,14 +32,16 @@ const SCHOOLPLAAT_POIS = [
     x: 80,
     y: 58,
     tekst: "Een marskamp werd beschermd met een gracht, een aarden wal en scherpe houten palen. Deze verdediging moest voorkomen dat vijanden, of dieren, zo het kamp in konden lopen. Wachters hielden dag en nacht de omgeving in de gaten.",
-    extras: ["verhaal", "spel", "quiz"],
-    audio: null,
+    extras: ["verhaal", "spel", "film", "quiz"],
+    audio: "assets/audio/pling.wav",
     spel: "legerkamp",
     quiz: [
       { vraag: "Wat groeven Romeinse soldaten rondom het kamp?", opties: ["Een gracht", "Een tunnel", "Een zwembad"] },
       { vraag: "Waarvoor dienden de scherpe houten palen?", opties: ["Om vijanden buiten te houden", "Om de tenten aan op te hangen", "Als brandhout"] },
     ],
-    film: null,
+    film: "https://player.ntr.nl/index.php?id=WO_NTR_15364692",
+    filmTitel: "De Romeinse limes: forten langs de grens (2:18)",
+    filmBron: "https://schooltv.nl/video-item/het-ontstaan-en-de-inrichting-van-nederland-de-romeinse-limes",
   },
   {
     nr: 3,
@@ -43,14 +49,16 @@ const SCHOOLPLAAT_POIS = [
     x: 57,
     y: 35,
     tekst: "Binnen het kamp stond alles op een vaste, herkenbare plek: tenten voor de soldaten, opslag voor voedsel en wapens, en een plek voor de officieren. Deze vaste indeling zorgde ervoor dat elk kamp, waar ook ter wereld, er ongeveer hetzelfde uitzag.",
-    extras: ["verhaal", "spel", "quiz"],
-    audio: null,
+    extras: ["verhaal", "spel", "film", "quiz"],
+    audio: "assets/audio/pling.wav",
     spel: "legerkamp",
     quiz: [
       { vraag: "Hoe zag de indeling van een Romeins kamp eruit?", opties: ["Altijd volgens hetzelfde vaste plan", "Elke keer helemaal anders", "Zonder enige regels"] },
       { vraag: "Wie verbleef er in de grootste tent?", opties: ["De commandant", "De kok", "De paarden"] },
     ],
-    film: null,
+    film: "https://player.ntr.nl/index.php?id=NPS_1218520",
+    filmTitel: "Vroeger was het anders: Romeinen in ons land (15:00)",
+    filmBron: "https://schooltv.nl/video-item/vroeger-was-het-anders-romeinen-in-ons-land",
   },
   {
     nr: 4,
@@ -58,14 +66,16 @@ const SCHOOLPLAAT_POIS = [
     x: 84,
     y: 37,
     tekst: "Een Romeinse soldaat droeg een metalen harnas, een helm en een schild met het embleem van zijn legioen. Zijn uitrusting was zwaar, maar bood goede bescherming tijdens patrouilles en gevechten.",
-    extras: ["verhaal", "spel", "quiz"],
-    audio: null,
+    extras: ["verhaal", "spel", "film", "quiz"],
+    audio: "assets/audio/pling.wav",
     spel: "kleed",
     quiz: [
       { vraag: "Hoe heet het grote rechthoekige Romeinse schild?", opties: ["Scutum", "Galea", "Gladius"] },
       { vraag: "Waarvoor droeg een soldaat een helm?", opties: ["Ter bescherming van zijn hoofd", "Om warm te blijven", "Als drinkbeker"] },
     ],
-    film: null,
+    film: "https://player.ntr.nl/index.php?id=WO_NTR_426527",
+    filmTitel: "Wapens van Romeinen: waarmee vochten de Romeinen? (1:03)",
+    filmBron: "https://schooltv.nl/video-item/wapens-van-romeinen-waarmee-vochten-de-romeinen",
   },
   {
     nr: 5,
@@ -73,13 +83,15 @@ const SCHOOLPLAAT_POIS = [
     x: 60,
     y: 43,
     tekst: "Het Romeinse leger bestond uit verschillende onderdelen, van zwaarbewapende legioensoldaten tot hulptroepen uit andere delen van het rijk. Samen zorgden zij voor de orde in een groot gebied, ver van Rome.",
-    extras: ["verhaal", "quiz"],
-    audio: null,
+    extras: ["verhaal", "film", "quiz"],
+    audio: "assets/audio/pling.wav",
     quiz: [
       { vraag: "Waaruit bestond het Romeinse leger onder andere?", opties: ["Legioensoldaten en hulptroepen", "Alleen ruiters", "Alleen boogschutters"] },
       { vraag: "Waar kwamen hulptroepen vaak vandaan?", opties: ["Uit gebieden binnen of rond het Romeinse Rijk", "Alleen uit de stad Rome", "Uit het Chinese keizerrijk"] },
     ],
-    film: null,
+    film: "https://player.ntr.nl/index.php?id=WO_NTR_16264538",
+    filmTitel: "Het Romeinse leger: sterk en onverslaanbaar (1:22)",
+    filmBron: "https://schooltv.nl/video-item/het-romeinse-leger-sterk-en-onverslaanbaar",
   },
   {
     nr: 6,
@@ -87,13 +99,15 @@ const SCHOOLPLAAT_POIS = [
     x: 35,
     y: 45,
     tekst: "De mensen die al op de Veluwe woonden, droegen andere kleding dan de Romeinen en leefden in eenvoudige boerderijen. Toch veranderde hun manier van leven langzaam door het contact met de nieuwkomers.",
-    extras: ["verhaal", "quiz"],
-    audio: null,
+    extras: ["verhaal", "film", "quiz"],
+    audio: "assets/audio/pling.wav",
     quiz: [
       { vraag: "Waar woonden de mensen op de Veluwe in die tijd?", opties: ["In boerderijen met rieten daken", "In hoge stenen kastelen", "In flatgebouwen"] },
       { vraag: "Waar leefden zij vooral van?", opties: ["Landbouw en veeteelt", "Het bouwen van kastelen", "Handel met de maan"] },
     ],
-    film: null,
+    film: "https://player.ntr.nl/index.php?id=WO_NTR_16801405",
+    filmTitel: "Histories: waarom dragen Romeinen geen broeken? (8:54)",
+    filmBron: "https://schooltv.nl/video-item/histories-waarom-dragen-romeinen-geen-broeken",
   },
   {
     nr: 7,
@@ -101,14 +115,16 @@ const SCHOOLPLAAT_POIS = [
     x: 41,
     y: 79,
     tekst: "Bij opgravingen op de Veluwe vinden archeologen bijzondere voorwerpen terug, zoals kralen van glas in de vorm van een meloen. Zulke vondsten vertellen ons iets over handel en dagelijks leven in de Romeinse tijd.",
-    extras: ["verhaal", "spel", "quiz"],
-    audio: null,
+    extras: ["verhaal", "spel", "film", "quiz"],
+    audio: "assets/audio/pling.wav",
     spel: "vondsten",
     quiz: [
       { vraag: "Wat is een meloenkraal?", opties: ["Een glazen kraal in de vorm van een meloen", "Een echte meloen", "Een Romeins muntstuk"] },
       { vraag: "Wat vertellen vondsten ons?", opties: ["Iets over handel en dagelijks leven", "Niets, ze zijn waardeloos", "Alleen hoe laat het was"] },
     ],
-    film: null,
+    film: "https://player.ntr.nl/index.php?id=WO_NTR_427528",
+    filmTitel: "Archeoloogje spelen: schatten onder de grond (2:56)",
+    filmBron: "https://schooltv.nl/video-item/archeoloogje-spelen-schatten-onder-de-grond",
   },
   {
     nr: 8,
@@ -116,13 +132,15 @@ const SCHOOLPLAAT_POIS = [
     x: 49,
     y: 44,
     tekst: "Romeinen en de lokale bevolking hadden regelmatig contact, bijvoorbeeld door handel of door werk in en rond het kamp. Dat contact zorgde voor uitwisseling van spullen, gewoontes en soms ook taal.",
-    extras: ["verhaal", "quiz"],
-    audio: null,
+    extras: ["verhaal", "film", "quiz"],
+    audio: "assets/audio/pling.wav",
     quiz: [
       { vraag: "Hoe kwamen Romeinen en lokale bevolking met elkaar in contact?", opties: ["Door handel en werk in en rond het kamp", "Nooit, ze meden elkaar", "Via de telefoon"] },
       { vraag: "Wat werd er uitgewisseld?", opties: ["Spullen, gewoontes en soms taal", "Alleen wapens", "Niets"] },
     ],
-    film: null,
+    film: "https://player.ntr.nl/index.php?id=WO_NTR_429238",
+    filmTitel: "Romeinen in ons land: ze brachten perziken, kippen en geld (3:02)",
+    filmBron: "https://schooltv.nl/video-item/romeinen-in-ons-land-ze-brachten-perziken-kippen-en-geld",
   },
   {
     nr: 9,
@@ -130,14 +148,16 @@ const SCHOOLPLAAT_POIS = [
     x: 27,
     y: 79,
     tekst: "In hun vrije tijd speelden Romeinse soldaten spelletjes zoals het molenspel, een bordspel waarbij je je stenen in een rij probeert te krijgen. Dit spel was populair in het hele Romeinse Rijk.",
-    extras: ["verhaal", "spel", "quiz"],
-    audio: null,
+    extras: ["verhaal", "spel", "film", "quiz"],
+    audio: "assets/audio/pling.wav",
     spel: "molenspel",
     quiz: [
       { vraag: "Wat is het doel van het molenspel?", opties: ["Drie stenen op een rij krijgen (een molen)", "Zoveel mogelijk stenen verzamelen", "Als eerste de overkant bereiken"] },
       { vraag: "Wanneer speelden soldaten dit spel?", opties: ["In hun vrije tijd", "Alleen tijdens het gevecht", "Alleen in de winter in Rome"] },
     ],
-    film: null,
+    film: "https://player.ntr.nl/index.php?id=WO_NTR_20026637",
+    filmTitel: "Wat is de Romeinse Limes? Over het leven aan de grens (9:19)",
+    filmBron: "https://schooltv.nl/video-item/wat-is-de-romeinse-limes-oude-grens-van-het-romeinse-rijk-dwars-door-nederland",
   },
   {
     nr: 10,
@@ -145,13 +165,15 @@ const SCHOOLPLAAT_POIS = [
     x: 73,
     y: 16,
     tekst: "De Veluwe zag er in de Romeinse tijd anders uit dan nu: meer open zandvlaktes en heide, met dieren zoals roofvogels die er nog steeds te vinden zijn. Het landschap veranderde mede door de aanwezigheid van de Romeinen.",
-    extras: ["verhaal", "spel", "quiz"],
-    audio: null,
+    extras: ["verhaal", "spel", "film", "quiz"],
+    audio: "assets/audio/pling.wav",
     spel: "zoekplaat",
     quiz: [
       { vraag: "Hoe zag de Veluwe er toen uit?", opties: ["Open zandvlaktes en heide met bos", "Een grote stad", "Een woestijn met palmbomen"] },
-      { vraag: "Welk dier hoort bij dit landschap?", opties: ["Een roofvogel", "Een pinguin", "Een kameel"] },
+      { vraag: "Welk dier hoort bij dit landschap?", opties: ["Een roofvogel", "Een pinguïn", "Een kameel"] },
     ],
-    film: null,
+    film: "https://player.ntr.nl/index.php?id=WO_NTR_429348",
+    filmTitel: "Stuwwallenlandschap: heuvels, bos en heide zoals op de Veluwe (1:31)",
+    filmBron: "https://schooltv.nl/video-item/stuwwallenlandschap-hoe-herken-je-een-stuwwallengebied",
   },
 ];

@@ -24,14 +24,14 @@ VV_SPELLEN.legerkamp = {
     ];
 
     const ZONES = [
-      { id: "gracht", x: 10, y: 10, w: 580, h: 400, fill: "#a9c4cc" },
-      { id: "wal", x: 50, y: 50, w: 500, h: 320, fill: "#a58a5a" },
-      { id: "palen", x: 80, y: 80, w: 440, h: 260, fill: "#6e573b" },
-      { id: "binnen", x: 100, y: 100, w: 400, h: 220, fill: "#ecdfb8" },
-      { id: "tenten", x: 115, y: 115, w: 110, h: 190, fill: "#d8c99c" },
-      { id: "tenten2", x: 375, y: 115, w: 110, h: 190, fill: "#d8c99c", alias: "tenten" },
-      { id: "praetorium", x: 255, y: 160, w: 90, h: 70, fill: "#c9d0c0" },
-      { id: "poort", x: 270, y: 322, w: 60, h: 36, fill: "#e0c876" },
+      { id: "gracht", label: "Buitenste rand", x: 10, y: 10, w: 580, h: 400, fill: "#a9c4cc" },
+      { id: "wal", label: "Tweede rand", x: 50, y: 50, w: 500, h: 320, fill: "#a58a5a" },
+      { id: "palen", label: "Derde rand", x: 80, y: 80, w: 440, h: 260, fill: "#6e573b" },
+      { id: "binnen", label: "Open terrein binnen", x: 100, y: 100, w: 400, h: 220, fill: "#ecdfb8" },
+      { id: "tenten", label: "Vak links binnen", x: 115, y: 115, w: 110, h: 190, fill: "#d8c99c" },
+      { id: "tenten2", label: "Vak rechts binnen", x: 375, y: 115, w: 110, h: 190, fill: "#d8c99c", alias: "tenten" },
+      { id: "praetorium", label: "Vak in het midden", x: 255, y: 160, w: 90, h: 70, fill: "#c9d0c0" },
+      { id: "poort", label: "Opening aan de onderkant", x: 270, y: 322, w: 60, h: 36, fill: "#e0c876" },
     ];
 
     const svg = document.createElementNS(NS, "svg");
@@ -50,7 +50,7 @@ VV_SPELLEN.legerkamp = {
       r.setAttribute("class", "kamp-zone");
       r.setAttribute("tabindex", "0");
       r.setAttribute("role", "button");
-      r.setAttribute("aria-label", "Plek " + z.id);
+      r.setAttribute("aria-label", z.label);
       r.addEventListener("click", () => kies(z));
       r.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); kies(z); }
@@ -80,7 +80,8 @@ VV_SPELLEN.legerkamp = {
         fouten++;
         api.hint("Nog niet goed. " + deel.hint);
         vlakken[z.id].classList.add("is-fout");
-        setTimeout(() => vlakken[z.id].classList.remove("is-fout"), 400);
+        const t = setTimeout(() => vlakken[z.id].classList.remove("is-fout"), 400);
+        api.opruimen(() => clearTimeout(t));
         return;
       }
       const doelen = ZONES.filter((q) => (q.alias || q.id) === deel.id);

@@ -54,6 +54,7 @@ VV_SPELLEN.vondsten = {
       const r = svg.getBoundingClientRect();
       const x = (e.clientX - r.left) * (W / r.width);
       const y = (e.clientY - r.top) * (H / r.height);
+      if (gevonden.size === VONDSTEN.length) return;
       klikken++;
 
       let dichtstbij = null, afstandMin = Infinity;

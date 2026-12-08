@@ -20,6 +20,11 @@ const SpelVenster = (function () {
     return 1;
   }
 
+  // Alleen embeds van de NTR/Schooltv-speler worden als iframe getoond.
+  function isSchooltvEmbed(url) {
+    return typeof url === "string" && url.indexOf("https://player.ntr.nl/") === 0;
+  }
+
   // opties: { root, type: "spel"|"quiz"|"film", spelId, poi, onTerug }
   // geeft { stop() } terug zodat het venster tussentijds gesloten kan worden.
   function open(opties) {
@@ -111,28 +116,63 @@ const SpelVenster = (function () {
     function toonFilm() {
       leegmaken();
       const box = el("div", "spel-intro");
-      box.appendChild(el("h3", null, "Filmpje: " + poi.titel));
-      const video = document.createElement("video");
-      video.className = "spel-video";
-      video.controls = true;
-      video.preload = "metadata";
-      video.src = poi.film;
-      video.addEventListener("error", () => {
-        video.replaceWith(el("p", "spel-hint", "Dit filmpje kon niet worden afgespeeld."));
-      });
-      box.appendChild(video);
+      box.appendChild(el("h3", null, "Filmpje: " + (poi.filmTitel || poi.titel)));
+
+      if (isSchooltvEmbed(poi.film)) {
+        // Video van Schooltv via de officiele embedcode van de NTR-speler.
+        const wrap = el("div", "spel-video-wrap");
+        const frame = document.createElement("iframe");
+        frame.className = "spel-video-frame";
+        frame.src = poi.film;
+        frame.title = "Schooltv-video: " + (poi.filmTitel || poi.titel);
+        frame.allow = "encrypted-media; fullscreen";
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        // De NTR-speler is net iets hoger dan 16:9; zonder dit verschijnt een scrollbalk.
+        frame.setAttribute("scrolling", "no");
+        wrap.appendChild(frame);
+        box.appendChild(wrap);
+        if (poi.filmBron) {
+          // Een iframe meldt geen laadfouten; daarom altijd een uitweg naar Schooltv zelf.
+          const bron = el("p", "spel-video-bron", "Bron: Schooltv (NTR). Werkt het filmpje niet? ");
+          const link = el("a", null, "Bekijk het op schooltv.nl");
+          link.href = poi.filmBron;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          bron.appendChild(link);
+          box.appendChild(bron);
+        }
+        // Bij weggaan de iframe leegmaken, zodat de video echt stopt.
+        opruimFns.push(() => { frame.src = "about:blank"; });
+      } else {
+        const video = document.createElement("video");
+        video.className = "spel-video";
+        video.controls = true;
+        video.preload = "metadata";
+        video.src = poi.film;
+        video.addEventListener("error", () => {
+          video.replaceWith(el("p", "spel-hint", "Dit filmpje kon niet worden afgespeeld."));
+        });
+        box.appendChild(video);
+        opruimFns.push(() => { video.pause(); });
+      }
+
       const knoppen = el("div", "spel-knoppen");
       knoppen.appendChild(terugKnop());
       box.appendChild(knoppen);
       root.appendChild(box);
-      opruimFns.push(() => { video.pause(); });
     }
 
     if (opties.type === "film") {
       toonFilm();
     } else if (opties.type === "quiz") {
       const def = VV_SPELLEN.quiz;
-      if (!def) { root.textContent = "Quiz niet beschikbaar."; } else { toonUitleg(def); }
+      if (!def) {
+        root.appendChild(el("p", "spel-hint", "Deze quiz is nog niet beschikbaar."));
+        root.appendChild(terugKnop());
+      } else {
+        toonUitleg(def);
+      }
     } else {
       const def = VV_SPELLEN[opties.spelId];
       if (!def) {

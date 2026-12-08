@@ -53,13 +53,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const panelTekst = document.getElementById("poi-panel-tekst");
   const panelExtras = document.getElementById("poi-panel-extras");
   const panelInner = document.querySelector(".poi-panel-inner");
+  const panelMedia = document.getElementById("poi-panel-media");
   const gameEl = document.getElementById("poi-game");
   let actiefSpel = null;
+  let focusVoorOpenen = null;
+  let poiGeluid = null;
+  const KLEINE_PLAAT = image.getAttribute("src");
 
   const congrats = document.getElementById("poi-congrats");
   const congratsClose = document.getElementById("poi-congrats-close");
-
-  const EXTRA_LABELS = { verhaal: "Verhaal", spel: "Spel", film: "Film", quiz: "Quiz" };
 
   const gezien = new Set();
   let congratsGetoond = false;
@@ -140,9 +142,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Laadt de hoge-resolutie versie op de achtergrond en wisselt die soepel in,
   // zonder het huidige zoom/pan-standpunt van de bezoeker te verstoren.
+  let scherpGestart = false;
+
   function laadScherpeVersie() {
     const volledigSrc = image.dataset.full;
-    if (!volledigSrc || volledigSrc === image.currentSrc) return;
+    if (!volledigSrc || scherpGestart) return;
+    scherpGestart = true;
 
     loadingScherp.hidden = false;
     const hogeResolutie = new Image();
@@ -172,14 +177,27 @@ document.addEventListener("DOMContentLoaded", () => {
   // De checklist heeft de afbeelding niet nodig en verschijnt meteen.
   renderChecklist();
 
+  // "once": als later de scherpe versie in hetzelfde <img> wordt gezet, vuurt
+  // er opnieuw een load-event; dat mag de zoom niet terugzetten.
   if (image.complete && image.naturalWidth) {
     initViewer();
   } else {
-    image.addEventListener("load", initViewer);
+    image.addEventListener("load", initViewer, { once: true });
+    image.addEventListener("error", () => {
+      loading.textContent = "De plaat kon niet worden geladen. Ververs de pagina om het opnieuw te proberen.";
+    }, { once: true });
   }
 
+  // Bij draaien van een tablet of het verkleinen van het venster moet de
+  // kleinste zoom opnieuw passen op het nieuwe formaat.
   window.addEventListener("resize", () => {
     if (!state.naturalW) return;
+    const helemaalUitgezoomd = state.scale <= state.minScale * 1.001;
+    state.minScale = Math.min(canvas.clientWidth / state.naturalW, canvas.clientHeight / state.naturalH);
+    state.maxScale = state.minScale * 10;
+    state.scale = helemaalUitgezoomd
+      ? state.minScale
+      : Math.min(state.maxScale, Math.max(state.minScale, state.scale));
     clamp();
     applyTransform();
   });
@@ -390,45 +408,119 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ---------- POI-paneel ----------
 
+  // ---------- Filmpje bovenin het verhaal ----------
+
+  function isSchooltvEmbed(url) {
+    return typeof url === "string" && url.indexOf("https://player.ntr.nl/") === 0;
+  }
+
+  // Toont het filmpje van de POI op de plek van de afbeelding. Zonder filmpje
+  // valt het terug op een uitsnede van de schoolplaat rond de POI.
+  function toonMedia(poi) {
+    leegMedia();
+    panelMedia.className = "poi-panel-media";
+    panelMedia.removeAttribute("role");
+    panelMedia.removeAttribute("aria-label");
+    panelMedia.style.backgroundImage = "";
+
+    if (isSchooltvEmbed(poi.film)) {
+      panelMedia.classList.add("is-film");
+      const frame = document.createElement("iframe");
+      frame.className = "poi-film";
+      frame.src = poi.film;
+      frame.title = "Schooltv-video: " + (poi.filmTitel || poi.titel);
+      frame.allow = "encrypted-media; fullscreen";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.setAttribute("scrolling", "no");
+      const kader = document.createElement("div");
+      kader.className = "poi-film-kader";
+      kader.appendChild(frame);
+      panelMedia.appendChild(kader);
+      if (poi.filmBron) {
+        // Bronvermelding; een iframe meldt geen laadfouten, dus ook een uitweg naar Schooltv.
+        const bron = document.createElement("a");
+        bron.className = "poi-film-bron";
+        bron.href = poi.filmBron;
+        bron.target = "_blank";
+        bron.rel = "noopener noreferrer";
+        bron.textContent = (poi.filmTitel || "Filmpje") + " · Schooltv ↗";
+        panelMedia.appendChild(bron);
+      }
+    } else if (poi.film) {
+      panelMedia.classList.add("is-film");
+      const video = document.createElement("video");
+      video.className = "poi-film";
+      video.controls = true;
+      video.preload = "metadata";
+      video.src = poi.film;
+      video.addEventListener("error", () => {
+        panelMedia.classList.remove("is-film");
+        panelMedia.classList.add("is-melding");
+        video.replaceWith(document.createTextNode("Dit filmpje kon niet worden afgespeeld."));
+      });
+      panelMedia.appendChild(video);
+    } else {
+      panelMedia.classList.add("is-uitsnede");
+      panelMedia.setAttribute("role", "img");
+      panelMedia.setAttribute("aria-label", "Uitsnede van de schoolplaat: " + poi.titel);
+      panelMedia.style.backgroundImage = "url('" + KLEINE_PLAAT + "')";
+      panelMedia.style.backgroundPosition = poi.x + "% " + poi.y + "%";
+    }
+  }
+
+  // Haalt het filmpje weg, zodat het geluid ervan echt stopt.
+  function leegMedia() {
+    panelMedia.querySelectorAll("video").forEach((v) => v.pause());
+    panelMedia.querySelectorAll("iframe").forEach((f) => { f.src = "about:blank"; });
+    panelMedia.innerHTML = "";
+  }
+
+  // ---------- Geluid bij het aanklikken van een POI ----------
+  // Geen zichtbare speler: het geluid klinkt alleen als je een POI aanklikt.
+
+  function speelPoiGeluid(poi) {
+    stopPoiGeluid();
+    if (!poi.audio) return;
+    poiGeluid = new Audio(poi.audio);
+    const p = poiGeluid.play();
+    if (p && p.catch) p.catch(() => { /* browser blokkeert geluid: niets aan de hand */ });
+  }
+
+  function stopPoiGeluid() {
+    if (poiGeluid) { poiGeluid.pause(); poiGeluid = null; }
+  }
+
   function openPoi(poi) {
     const wasAlGezien = gezien.has(poi.nr);
     gezien.add(poi.nr);
+    if (panel.hidden) focusVoorOpenen = document.activeElement;
 
     panelNr.textContent = String(poi.nr);
     panelTitel.textContent = poi.titel;
     panelTekst.textContent = poi.tekst;
 
     stopSpel();
+    toonMedia(poi);
+    speelPoiGeluid(poi);
+
     panelExtras.innerHTML = "";
     (poi.extras || []).forEach((extra) => {
-      const actie = (extra === "spel" && poi.spel) || (extra === "quiz" && Array.isArray(poi.quiz) && poi.quiz.length)
-        || (extra === "film" && poi.film);
-      if (extra === "verhaal" || !actie) {
-        if (extra === "verhaal") {
-          const pill = document.createElement("span");
-          pill.className = "poi-extra-pill";
-          pill.textContent = EXTRA_LABELS[extra];
-          panelExtras.appendChild(pill);
-        }
-        return;
-      }
+      // Het filmpje staat al bovenin het verhaal, dus daar is geen knop voor nodig.
+      const actie = (extra === "spel" && poi.spel) || (extra === "quiz" && Array.isArray(poi.quiz) && poi.quiz.length);
+      if (!actie) return;
       const knop = document.createElement("button");
       knop.type = "button";
       knop.className = "poi-extra-pill is-actie";
-      knop.textContent = extra === "spel" ? "Speel spel" : extra === "film" ? "Bekijk filmpje" : "Quiz";
+      knop.textContent = extra === "spel" ? "Speel spel" : "Quiz";
       knop.addEventListener("click", () => startExtra(poi, extra));
       panelExtras.appendChild(knop);
     });
-    if (poi.audio) {
-      const audio = document.createElement("audio");
-      audio.className = "poi-audio";
-      audio.controls = true;
-      audio.src = poi.audio;
-      panelExtras.appendChild(audio);
-    }
 
     panel.hidden = false;
     panelBackdrop.hidden = false;
+    panel.scrollTop = 0;
+    panelClose.focus();
     const markerEl = markerEls.get(poi.nr);
     if (markerEl) markerEl.classList.add("is-seen");
     updateChecklistVinkjes();
@@ -465,6 +557,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function startExtra(poi, type) {
     stopSpel();
+    leegMedia(); // filmpje stopt tijdens een spel of quiz
+    stopPoiGeluid();
     panelInner.hidden = true;
     gameEl.hidden = false;
     panel.classList.add("is-game");
@@ -473,14 +567,25 @@ document.addEventListener("DOMContentLoaded", () => {
       type: type,
       spelId: poi.spel,
       poi: poi,
-      onTerug: () => { actiefSpel = null; stopSpel(); },
+      onTerug: () => {
+        actiefSpel = null;
+        stopSpel();
+        toonMedia(poi); // terug in het verhaal: filmpje staat er weer
+      },
     });
   }
 
   function closePoi() {
+    if (panel.hidden) return;
     stopSpel();
+    // Filmpje en geluid mogen niet doorspelen als het venster dicht is.
+    leegMedia();
+    stopPoiGeluid();
     panel.hidden = true;
     panelBackdrop.hidden = true;
+    // Focus terug naar de marker of het lijstje waarmee het verhaal geopend werd.
+    if (focusVoorOpenen && document.contains(focusVoorOpenen)) focusVoorOpenen.focus();
+    focusVoorOpenen = null;
   }
 
   panelClose.addEventListener("click", closePoi);

@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Veluws Verleden — Oog in oog met de Romeinen</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%23496341%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Georgia%22 font-size=%2217%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23fdf6ea%22%3EVV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -24,7 +25,7 @@
         <h2>Interactie checklist</h2>
         <p class="poi-checklist-hint">Zoom in en sleep de plaat met één vinger. Knijp om te zoomen. Tik op een nummer of kies een verhaal uit de lijst.</p>
         <p class="poi-checklist-voortgang" id="poi-checklist-voortgang"></p>
-        <ul id="poi-checklist-list"></ul>
+        <ul class="poi-checklist-list" id="poi-checklist-list"></ul>
       </aside>
 
       <div class="viewer-stage">
@@ -41,7 +42,7 @@
             <img
               id="viewer-image"
               src="assets/images/plaat-03-lowres.jpg"
-              data-full="assets/images/ROM_ABV_KLEUR_DEF.jpg"
+              data-full="assets/images/plaat-03-hires.jpg"
               alt="Schoolplaat: Oog in oog met de Romeinen, een Romeins marskamp op de Veluwe">
           </div>
         </div>
@@ -60,10 +61,12 @@
   <div class="poi-panel" id="poi-panel" hidden>
     <button type="button" class="poi-panel-close" id="poi-panel-close" aria-label="Verhaal sluiten">&times;</button>
     <div class="poi-panel-inner">
-      <span class="poi-panel-nr" id="poi-panel-nr"></span>
-      <h2 id="poi-panel-titel"></h2>
-      <div class="poi-panel-image">Afbeelding volgt</div>
-      <p id="poi-panel-tekst"></p>
+      <div class="poi-panel-kop">
+        <span class="poi-panel-nr" id="poi-panel-nr"></span>
+        <h2 id="poi-panel-titel"></h2>
+      </div>
+      <div class="poi-panel-media" id="poi-panel-media"></div>
+      <p class="poi-panel-tekst" id="poi-panel-tekst"></p>
       <div class="poi-panel-extras" id="poi-panel-extras"></div>
     </div>
     <div class="poi-game" id="poi-game" hidden></div>
@@ -74,14 +77,14 @@
     <button type="button" id="poi-congrats-close" aria-label="Sluiten">&times;</button>
   </div>
 
-  <script src="js/poi-data.js"></script>
-  <script src="js/spel-venster.js"></script>
-  <script src="js/spellen/molenspel.js"></script>
-  <script src="js/spellen/kleed.js"></script>
-  <script src="js/spellen/legerkamp.js"></script>
-  <script src="js/spellen/vondsten.js"></script>
-  <script src="js/spellen/zoekplaat.js"></script>
-  <script src="js/spellen/quiz.js"></script>
-  <script src="js/plaat3.js"></script>
+  <script src="js/poi-data.js?v=3"></script>
+  <script src="js/spel-venster.js?v=3"></script>
+  <script src="js/spellen/molenspel.js?v=3"></script>
+  <script src="js/spellen/kleed.js?v=3"></script>
+  <script src="js/spellen/legerkamp.js?v=3"></script>
+  <script src="js/spellen/vondsten.js?v=3"></script>
+  <script src="js/spellen/zoekplaat.js?v=3"></script>
+  <script src="js/spellen/quiz.js?v=3"></script>
+  <script src="js/plaat3.js?v=3"></script>
 </body>
 </html>

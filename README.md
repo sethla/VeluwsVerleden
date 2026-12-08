@@ -49,6 +49,8 @@ VeluwsVerleden/
 
 - **Schoolplaten toevoegen of wijzigen:** pas `VeluwsVerleden/js/platen-data.js` aan. Gebruik een `href` en `afbeelding` voor een beschikbare plaat; zonder `href` blijft de tegel als nog niet beschikbaar gemarkeerd.
 - **Verhalen en interacties wijzigen:** bewerk `VeluwsVerleden/js/poi-data.js`. De `x`- en `y`-posities zijn percentages vanaf linksboven. Koppel spellen via de `spel`-ID en voeg quizvragen toe onder `quiz`.
+- **Filmpjes:** vul bij een verhaal in `poi-data.js` het veld `film` in. Dat kan een eigen mp4 zijn (`assets/video/...`) of een Schooltv-video: klik op schooltv.nl bij de video op *Embed* en neem de link uit de iframe over (`https://player.ntr.nl/index.php?id=...`). Zet er ook `filmTitel` en `filmBron` (de Schooltv-pagina) bij.
+- **Geluid:** het veld `audio` wijst naar een geluidsbestand in `assets/audio/`. Nu staat overal nog de test-`pling.wav`; die klinkt ook als een spel of quiz klaar is.
 - **Een spel toevoegen:** maak een script onder `VeluwsVerleden/js/spellen/`, registreer de implementatie in `VV_SPELLEN` en laad het script in `plaat3.html`. Gebruik de bestaande spellen als voorbeeld.
 - **Afbeeldingen vervangen:** plaats bestanden in `VeluwsVerleden/assets/images/` en werk de relatieve paden in de HTML of `platen-data.js` bij. De Romeinse kijker gebruikt een lichte afbeelding tijdens het laden en wisselt daarna naar de hoge-resolutieversie.
 - **Vormgeving wijzigen:** pas de gedeelde kleurvariabelen en componentregels in `VeluwsVerleden/css/style.css` aan.

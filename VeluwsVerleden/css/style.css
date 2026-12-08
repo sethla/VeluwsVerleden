@@ -831,76 +831,132 @@ body {
   right: 0;
   bottom: 0;
   z-index: 11;
-  width: min(420px, 100%);
+  width: min(460px, 100%);
   overflow-y: auto;
   background: var(--parchment);
   box-shadow: -12px 0 30px rgba(0, 0, 0, 0.3);
-  padding: 3rem 2rem 2rem;
+  padding: 1rem 1.1rem 1.2rem;
 }
 
 .poi-panel-close {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
-  width: 2.2rem;
-  height: 2.2rem;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2.1rem;
+  height: 2.1rem;
   border: none;
   border-radius: 50%;
   background: var(--parchment-edge);
   color: var(--ink);
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
 }
 
+/* Nummer en titel op een regel */
+.poi-panel-kop {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.1rem;
+  margin: 0 2.6rem 0.75rem 0;
+}
+
 .poi-panel-nr {
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  margin-bottom: 0.8rem;
+  width: 1.75rem;
+  height: 1.75rem;
   border-radius: 50%;
   background: var(--accent);
   color: #fdf6ea;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
 }
 
 .poi-panel-inner h2 {
-  margin: 0 0 1rem;
+  margin: 0;
   font-family: var(--font-heading);
-  font-size: 1.3rem;
+  font-size: 1.12rem;
   color: var(--ink);
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
-.poi-panel-image {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 180px;
-  margin-bottom: 1.1rem;
-  border: 2px dashed var(--sand-dark);
-  border-radius: 10px;
+/* Filmpje (of, zonder filmpje, een uitsnede van de plaat) bovenin het verhaal */
+.poi-panel-media {
+  margin-bottom: 0.75rem;
+}
+
+.poi-film-kader {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.poi-film-kader .poi-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+video.poi-film {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  background: #000;
+}
+
+.poi-film-bron {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
   color: var(--ink-soft);
-  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.poi-film-bron:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
+
+.poi-panel-media.is-uitsnede {
+  height: 150px;
+  border-radius: 8px;
+  background-color: var(--parchment-edge);
+  background-repeat: no-repeat;
+  background-size: 420% auto;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.poi-panel-media.is-melding {
+  padding: 0.8rem;
+  border-radius: 8px;
   background: var(--parchment-edge);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
 }
 
 .poi-panel-inner p {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .poi-panel-extras {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
-  margin-top: 1.2rem;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
 }
 
 .poi-panel-extras:empty {
@@ -908,19 +964,14 @@ body {
 }
 
 .poi-extra-pill {
-  padding: 0.3rem 0.75rem;
+  padding: 0.5rem 0.95rem;
   border-radius: 999px;
   background: var(--parchment-edge);
   color: var(--ink);
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-}
-
-.poi-audio {
-  width: 100%;
-  margin-top: 0.4rem;
 }
 
 /* ---------- Gefeliciteerd-melding ---------- */
@@ -1083,6 +1134,36 @@ body {
   max-height: 60vh;
   border-radius: 10px;
   background: #000;
+}
+
+/* Schooltv-video (iframe van de NTR-speler), altijd 16:9 */
+.spel-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 60vh;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+}
+
+.spel-video-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.spel-video-bron {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.spel-video-bron a {
+  color: var(--accent-dark);
+  font-weight: 700;
 }
 
 /* ---------- Molenspel ---------- */

@@ -10,7 +10,7 @@ VV_SPELLEN.kleed = {
 
     const STAPPEN = [
       { laag: "tuniek", vraag: "Wat droeg hij als eerste kledingstuk op zijn lichaam?",
-        goed: "Tunica: een wollen hemd tot de knieen", fout: ["Spijkerbroek", "Pak met stropdas"],
+        goed: "Tunica: een wollen hemd tot de knieën", fout: ["Spijkerbroek", "Pak met stropdas"],
         hint: "Romeinen droegen geen broeken maar een lang wollen hemd." },
       { laag: "harnas", vraag: "Wat droeg hij als bescherming over zijn tunica?",
         goed: "Lorica segmentata: harnas van metalen platen", fout: ["Middeleeuws ridderharnas", "Dikke winterjas"],

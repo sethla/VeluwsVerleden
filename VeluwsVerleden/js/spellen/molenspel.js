@@ -166,16 +166,16 @@ VV_SPELLEN.molenspel = {
       volgendeBeurt();
     }
 
-    function volgendeBeurt() {
+    function volgendeBeurt(melding) {
       gekozen = null;
       aanZet = ander(aanZet);
       teken();
       if (controleerEinde(aanZet)) return;
       if (aanZet === MENS) {
         modus = teplaatsen.h > 0 ? "plaats" : "kies";
-        zeg(modus === "plaats"
+        zeg((melding ? melding + " " : "") + (modus === "plaats"
           ? "Jouw beurt: plaats een steen (" + teplaatsen.h + " over)."
-          : (springt(MENS) ? "Jouw beurt: kies een steen; je mag springen!" : "Jouw beurt: kies een steen om te schuiven."));
+          : (springt(MENS) ? "Jouw beurt: kies een steen; je mag springen!" : "Jouw beurt: kies een steen om te schuiven.")));
       } else {
         modus = "computer";
         zeg("De computer denkt na...");
@@ -200,7 +200,10 @@ VV_SPELLEN.molenspel = {
         zeg("Kies nu een leeg punt om naartoe te gaan.");
         teken();
       } else if (modus === "verplaats") {
-        if (bord[i] === MENS) { gekozen = i; teken(); return; }
+        if (bord[i] === MENS) {
+          if (!legaleZetten(MENS).some((z) => z.van === i)) { api.hint("Deze steen kan nergens heen. Kies een andere."); return; }
+          api.hint(""); gekozen = i; teken(); return;
+        }
         const ok = legaleZetten(MENS).some((z) => z.van === gekozen && z.naar === i);
         if (!ok) { api.hint("Die zet mag niet: schuif naar een leeg, aangrenzend punt" + (springt(MENS) ? "." : " (springen mag pas met 3 stenen)." )); return; }
         api.hint("");
@@ -270,13 +273,12 @@ VV_SPELLEN.molenspel = {
       teken();
       const molen = inMolen(bord, beste.naar, PC);
       if (molen) {
-        zeg("De computer maakte een molen en haalt een steen van je weg!");
         const w = kiesVerwijdering(PC);
         bord[w] = null;
         teken();
       }
       zetten++;
-      volgendeBeurt();
+      volgendeBeurt(molen ? "De computer maakte een molen en haalde een steen van je weg!" : "");
     }
 
     teken();
